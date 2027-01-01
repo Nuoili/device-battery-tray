@@ -32,7 +32,7 @@ import popup
 import state_store
 
 APP_TITLE = 'Device Battery'          # 软件名（托盘提示、菜单、窗口标题、文件名都跟它走）
-APP_VERSION = '1.0.6'
+APP_VERSION = '1.0.7'
 # 开机自启的注册表值名。v1.0.5 起统一成产品名，旧版留下的值会在启动时自动迁过来。
 APP_REG_NAME = 'Device Battery'
 LEGACY_REG_NAMES = ('DeviceBatteryTray',)

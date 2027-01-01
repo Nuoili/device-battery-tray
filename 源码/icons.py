@@ -226,12 +226,12 @@ def render_icon(level, size=64):
     color = level_color(level)
     dark = (30, 41, 59)
 
-    # 电池底盘（不透明，深色）——几乎铺满画布，托盘里才够大
-    d.rounded_rectangle(px(1, 11, 51, 53), radius=7 * s, fill=dark)
+    # 电池底盘（不透明，深色）——上下左右都顶到画布边，托盘里缩到 16px 才够大
+    d.rounded_rectangle(px(0.5, 3, 51.5, 61), radius=9 * s, fill=dark)
     # 正极
-    d.rounded_rectangle(px(52, 24, 60, 40), radius=2.5 * s, fill=dark)
+    d.rounded_rectangle(px(52, 20, 62, 44), radius=3.2 * s, fill=dark)
     # 外壳描边
-    d.rounded_rectangle(px(1, 11, 51, 53), radius=7 * s, outline=SHELL,
+    d.rounded_rectangle(px(0.5, 3, 51.5, 61), radius=9 * s, outline=SHELL,
                         width=max(2, int(3.0 * s)))
 
     if level is not None:
@@ -239,12 +239,12 @@ def render_icon(level, size=64):
         frac = max(0.0, min(1.0, level / 100.0))
         fill_r = inner_l + (inner_r - inner_l) * frac
         if fill_r - inner_l >= 1:
-            d.rounded_rectangle(px(inner_l, 16, max(inner_l + 1, fill_r), 48),
-                                radius=4 * s, fill=color)
+            d.rounded_rectangle(px(inner_l, 9, max(inner_l + 1, fill_r), 55),
+                                radius=5 * s, fill=color)
 
     # 数字（白字 + 极细深色描边：黄底上也能看清，缩到 16px 不会糊）
     text = '?' if level is None else str(int(round(level)))
-    fsize = 32 if len(text) <= 2 else 26
+    fsize = 36 if len(text) <= 2 else 26
     f = _font(int(fsize * s))
     d.text(px(26, 32), text, font=f, fill=(255, 255, 255), anchor='mm',
            stroke_width=max(1, int(round(1.1 * s))), stroke_fill=(12, 18, 30))
