@@ -226,27 +226,35 @@ def render_icon(level, size=64):
     color = level_color(level)
     dark = (30, 41, 59)
 
-    # 电池底盘（不透明，深色）——上下左右都顶到画布边，托盘里缩到 16px 才够大
-    d.rounded_rectangle(px(0.5, 3, 51.5, 61), radius=9 * s, fill=dark)
+    # 电池底盘（不透明，深色）——横向铺满画布，给数字留出左右余量
+    d.rounded_rectangle(px(0.5, 8, 55.5, 56), radius=9 * s, fill=dark)
     # 正极
-    d.rounded_rectangle(px(52, 20, 62, 44), radius=3.2 * s, fill=dark)
+    d.rounded_rectangle(px(56, 19, 63.5, 45), radius=3.2 * s, fill=dark)
     # 外壳描边
-    d.rounded_rectangle(px(0.5, 3, 51.5, 61), radius=9 * s, outline=SHELL,
+    d.rounded_rectangle(px(0.5, 8, 55.5, 56), radius=9 * s, outline=SHELL,
                         width=max(2, int(3.0 * s)))
 
+    inner_l, inner_r = 5, 51
     if level is not None:
-        inner_l, inner_r = 6, 46
         frac = max(0.0, min(1.0, level / 100.0))
         fill_r = inner_l + (inner_r - inner_l) * frac
         if fill_r - inner_l >= 1:
-            d.rounded_rectangle(px(inner_l, 9, max(inner_l + 1, fill_r), 55),
+            d.rounded_rectangle(px(inner_l, 14, max(inner_l + 1, fill_r), 50),
                                 radius=5 * s, fill=color)
 
     # 数字（白字 + 极细深色描边：黄底上也能看清，缩到 16px 不会糊）
+    # 按可用宽度自动选字号，保证左右留白、不压到外框
     text = '?' if level is None else str(int(round(level)))
-    fsize = 36 if len(text) <= 2 else 26
-    f = _font(int(fsize * s))
-    d.text(px(26, 32), text, font=f, fill=(255, 255, 255), anchor='mm',
+    max_w = (inner_r - inner_l - 8) * s
+    fsize = 16
+    for cand in range(34, 15, -1):
+        f = _font(max(1, int(cand * s)))
+        bb = d.textbbox((0, 0), text, font=f, stroke_width=max(1, int(round(1.1 * s))))
+        if bb[2] - bb[0] <= max_w:
+            fsize = cand
+            break
+    f = _font(max(1, int(fsize * s)))
+    d.text(px(28, 32), text, font=f, fill=(255, 255, 255), anchor='mm',
            stroke_width=max(1, int(round(1.1 * s))), stroke_fill=(12, 18, 30))
     return img
 

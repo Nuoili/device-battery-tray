@@ -25,7 +25,7 @@ Windows 自带的任务栏电池只显示「本机」电量。蓝牙键鼠、耳
 
 ## 安装与使用
 
-1. 从 [**Releases**](https://github.com/Nuoili/device-battery-tray/releases/latest) 下载 `DeviceBattery-v1.0.7.exe`（下载后可以随手改名成 `Device Battery.exe`，程序不依赖文件名），放到任意文件夹（建议 `D:\Device Battery\`），双击启动。同一页还有 `DeviceBattery-Uninstaller-v1.0.7.bat`，改成 `Device Battery 卸载器.bat` 放进同一目录即可用
+1. 从 [**Releases**](https://github.com/Nuoili/device-battery-tray/releases/latest) 下载 `DeviceBattery-v1.0.8.exe`（下载后可以随手改名成 `Device Battery.exe`，程序不依赖文件名），放到任意文件夹（建议 `D:\Device Battery\`），双击启动。同一页还有 `DeviceBattery-Uninstaller-v1.0.8.bat`，改成 `Device Battery 卸载器.bat` 放进同一目录即可用
    > GitHub 的附件名不允许空格，会把它替换成点号，所以 Release 里统一用不带空格的写法；软件本身的名字始终是 `Device Battery`。
 2. 图标默认在托盘 `^` 溢出区 —— 点开 `^`，按住图标拖到常显区松手即可固定
 3. **左键单击** = 弹面板（再点一次收起，点面板外面也会收）；**右键** = 设置菜单
